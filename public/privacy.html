@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Proxy Connector — политика конфиденциальности</title>
+    <style>
+      body {
+        margin: 0;
+        background: #f6f7fb;
+        color: #1c2333;
+        font: 16px/1.5 Georgia, "Times New Roman", serif;
+      }
+
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-family: Arial, sans-serif;
+        font-size: 28px;
+        line-height: 1.25;
+      }
+
+      h2 {
+        margin: 28px 0 8px;
+        font-family: Arial, sans-serif;
+        font-size: 18px;
+      }
+
+      p,
+      li {
+        margin: 0 0 10px;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+
+      .meta {
+        margin: 0 0 24px;
+        color: #5c6578;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+      }
+
+      .lang {
+        margin-top: 48px;
+        padding-top: 8px;
+        border-top: 1px solid #d5d9e4;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Политика конфиденциальности Proxy Connector</h1>
+      <p class="meta">Дата: 1 декабря 2026 г.</p>
+
+      <h2>Кто обрабатывает данные</h2>
+      <p>Proxy Connector — расширение для Chrome. Оно работает только в профиле браузера пользователя. У расширения нет аккаунта, сервера и аналитики. Список прокси вводит сам пользователь.</p>
+
+      <h2>Какие данные хранятся</h2>
+      <ul>
+        <li>В памяти браузера (<code>chrome.storage.local</code>) лежат добавленные пользователем записи: имя, адрес, порт, протокол, логин и пароль. Пароль нужен, чтобы снова включить ту же запись.</li>
+        <li>Окно расширения показывает адрес, порт, протокол, имя и только признак «есть авторизация». Сами логин и пароль в окно не передаются.</li>
+        <li>Пока включён прокси с логином, расширение отвечает этими данными только на запрос входа этого прокси.</li>
+        <li>При смене прокси расширение удаляет cookies только адреса прежнего и нового прокси-шлюза. Так Chrome сбрасывает старый кэш входа на прокси. Cookies сайтов, история, загрузки и кэш сайтов не удаляются.</li>
+      </ul>
+
+      <h2>Чего расширение не делает</h2>
+      <p>Расширение не читает историю, адреса открытых страниц, содержимое страниц и cookies сайтов. Эти данные не отправляются на сервер, в аналитику и третьим лицам. Логин и пароль прокси не продаются и не используются для рекламы или оценки кредитоспособности.</p>
+
+      <h2>Зачем это нужно</h2>
+      <p>Единственная функция — по кнопке пользователя направить трафик обычных окон Chrome через один выбранный прокси и выключить его. Локальные адреса не идут через прокси. Окна инкогнито расширение не перенастраивает.</p>
+
+      <h2>Срок хранения</h2>
+      <p>Запись хранится в браузере, пока пользователь не удалит её или само расширение. Выключение прокси пароль не стирает. Удаление расширения удаляет его локальные данные.</p>
+
+      <h2>Контакт</h2>
+      <p>Вопросы по этим данным можно отправить через страницу Proxy Connector в Chrome Web Store.</p>
+
+      <section class="lang" lang="en">
+        <h1>Proxy Connector privacy policy</h1>
+        <p class="meta">Date: 1 December 2026</p>
+
+        <h2>Who processes the data</h2>
+        <p>Proxy Connector is a Chrome extension. It runs only in the user’s browser profile. It has no account, no server, and no analytics. The user types the proxy list.</p>
+
+        <h2>What is stored</h2>
+        <ul>
+          <li>Entries the user adds are kept in <code>chrome.storage.local</code>: name, host, port, protocol, login, and password. The password is kept so the same entry can be turned on again.</li>
+          <li>The popup shows host, port, protocol, name, and only whether a login exists. The login and password are not sent to the popup.</li>
+          <li>While a proxy with a login is on, the extension sends those credentials only in response to that proxy’s authentication challenge.</li>
+          <li>When the proxy changes, the extension deletes cookies only for the previous and next proxy gateway. This clears Chrome’s cached proxy login. Site cookies, history, downloads, and the site cache are not deleted.</li>
+        </ul>
+
+        <h2>What the extension does not do</h2>
+        <p>The extension does not read browsing history, page addresses, page contents, or site cookies. That data is not sent to a server, to analytics, or to third parties. Proxy logins and passwords are not sold and are not used for advertising or credit scoring.</p>
+
+        <h2>Why this is needed</h2>
+        <p>The only purpose is to send traffic from normal Chrome windows through one proxy the user selects, and to turn that proxy off. Local addresses bypass the proxy. Incognito windows are not changed.</p>
+
+        <h2>How long data is kept</h2>
+        <p>An entry stays in the browser until the user deletes it or uninstalls the extension. Turning the proxy off does not delete the password. Uninstalling the extension deletes its local data.</p>
+
+        <h2>Contact</h2>
+        <p>Questions about this data can be sent through the Proxy Connector page in the Chrome Web Store.</p>
+      </section>
+    </main>
+  </body>
+</html>

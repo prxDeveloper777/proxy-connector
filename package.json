@@ -1,0 +1,28 @@
+{
+  "name": "cabinet-proxy-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome-расширение для включения выбранного прокси на весь трафик браузера.",
+  "scripts": {
+    "icons": "node scripts/write-icons.mjs",
+    "prebuild": "node scripts/write-icons.mjs",
+    "build": "vite build && node scripts/check-manifest.mjs",
+    "build:asocks": "vite build --mode asocks && node scripts/check-manifest.mjs",
+    "build:sx": "vite build --mode sx && node scripts/check-manifest.mjs",
+    "build:akenet": "vite build --mode akenet && node scripts/check-manifest.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "verify": "npm run lint && npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.7",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.15.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.73.0",
+    "vite": "^8.3.8",
+    "vitest": "^4.1.12"
+  }
+}

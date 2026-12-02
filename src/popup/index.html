@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Proxy Connector</title>
+  </head>
+  <body>
+    <main class="panel">
+      <header class="panel__header">
+        <h1 id="brand"></h1>
+        <div id="language" class="lang" role="group">
+          <button id="lang-ru" class="lang__button" type="button">RU</button>
+          <button id="lang-en" class="lang__button" type="button">EN</button>
+        </div>
+        <span id="status" class="status-pill" role="status"></span>
+      </header>
+      <section id="loading" class="loading">
+        <span class="loading__spinner"></span>
+      </section>
+      <section id="content" class="content" hidden>
+        <p id="message" class="message" hidden></p>
+        <p id="toast" class="toast" role="alert" hidden></p>
+        <button id="connect" class="power-button" type="button">
+          <span class="power-button__icon">⏻</span>
+          <span id="power-label"></span>
+        </button>
+        <div class="field">
+          <div class="field__head">
+            <span id="proxy-label" class="field__label"></span>
+            <span id="count" class="field__count"></span>
+          </div>
+          <div id="list-tools" class="list-tools" hidden>
+            <label class="check">
+              <input id="check-all" type="checkbox">
+              <span id="select-all-label"></span>
+            </label>
+            <button id="delete" class="link-button" type="button" disabled></button>
+          </div>
+          <ul id="proxy-list" class="proxy-list"></ul>
+          <p id="empty" class="empty"></p>
+        </div>
+        <div class="field">
+          <span id="add-label" class="field__label"></span>
+          <textarea id="proxy-input" rows="3" spellcheck="false" autocomplete="off"></textarea>
+          <button id="add" class="add-button" type="button" disabled></button>
+        </div>
+        <footer class="footer">
+          <a id="privacy" class="link" href="../../privacy.html" target="_blank" rel="noopener"></a>
+        </footer>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
