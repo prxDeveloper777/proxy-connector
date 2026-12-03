@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Chrome-расширение для включения выбранного прокси на весь трафик браузера.",
+  "description": "Chrome extension that turns on one proxy you add for ordinary browser windows.",
   "scripts": {
     "icons": "node scripts/write-icons.mjs",
     "prebuild": "node scripts/write-icons.mjs",

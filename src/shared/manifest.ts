@@ -33,7 +33,7 @@ export function createManifest(): ExtensionManifest {
     manifest_version: 3,
     name: EXTENSION_NAME,
     version: '0.1.0',
-    description: 'Включает выбранный прокси для трафика обычных окон Chrome.',
+    description: 'Turns on one selected proxy for ordinary Chrome windows.',
     minimum_chrome_version: '108',
     permissions: [...EXTENSION_PERMISSIONS],
     host_permissions: ['<all_urls>'],
