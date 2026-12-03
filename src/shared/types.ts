@@ -32,7 +32,6 @@ export interface PublicProxy {
 
 export interface ExtensionState {
   connection: ConnectionStatus;
-  brandName: string;
   proxies: PublicProxy[];
   selectedProxyId: string | null;
   levelOfControl: string | null;

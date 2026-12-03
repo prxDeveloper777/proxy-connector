@@ -22,13 +22,11 @@ export function disconnectedSession(session: PersistedSession): PersistedSession
 export function publicState(input: {
   session: PersistedSession;
   connection: ExtensionState['connection'];
-  brandName: string;
   levelOfControl: string | null;
   message: string | null;
 }): ExtensionState {
   return {
     connection: input.connection,
-    brandName: input.brandName,
     proxies: input.session.proxies.map(toPublicProxy),
     selectedProxyId: input.session.selectedProxyId,
     levelOfControl: input.levelOfControl,

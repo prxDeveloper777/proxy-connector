@@ -311,8 +311,7 @@ function parseEndpoint(value: string, allowLoginOnly = false): Endpoint | null {
  * HOST:PORT, HOST:PORT:LOGIN:PASS и LOGIN:PASS:HOST:PORT. Для четырёх частей оба порядка
  * могут оказаться допустимыми. Тогда побеждает тот, где хост похож на хост (есть точка или
  * localhost); если различить нельзя, строка отклоняется как неоднозначная.
- * Формат `PROTOCOL://HOST:PORT:LOGIN` (логин без пароля) берётся только со схемой: так
- * выглядят строки из кабинета.
+ * Формат `PROTOCOL://HOST:PORT:LOGIN` (логин без пароля) берётся только со схемой.
  */
 function parseColonFormat(parts: string[], allowLoginOnly: boolean): Endpoint | null {
   if (parts.length === 2) {

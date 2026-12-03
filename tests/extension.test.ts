@@ -13,7 +13,7 @@ import {
 import { containsSecret, publicState } from '../src/shared/session';
 import { parseStoredSession, sessionFromStorageRecord } from '../src/shared/storage';
 
-const cabinetLine = 'https://1.2.3.4:1234:login-corp.mobile.res-country-SA[https://api.sx.org/user/port/refresh/ip/uuid]{Saudi Arabia - Riyadh}';
+const namedLine = 'https://1.2.3.4:1234:login-country-SA[https://example.com/refresh/ip/uuid]{Saudi Arabia - Riyadh}';
 
 describe('локализация', () => {
   it('переводит тег выбранного прокси и подставляет числа', () => {
@@ -25,7 +25,7 @@ describe('локализация', () => {
 });
 
 describe('разбор списка прокси', () => {
-  it('разбирает адрес, авторизацию, схему и хвост кабинета', () => {
+  it('разбирает адрес, авторизацию, схему и хвост со ссылкой', () => {
     expect(parseProxyList('1.2.3.4:1234', 'http').proxies[0]).toMatchObject({
       host: '1.2.3.4',
       port: 1234,
@@ -67,24 +67,24 @@ describe('разбор списка прокси', () => {
     });
 
     expect(parseProxyList(
-      'https://phact.example:443:login-country-DE:secret:https://api.sx.org/proxy/id/refresh-ip',
+      'https://proxy.example:443:login-country-DE:secret:https://example.com/proxy/id/refresh-ip',
       'http',
     ).proxies[0]).toMatchObject({
       protocol: 'https',
-      host: 'phact.example',
+      host: 'proxy.example',
       port: 443,
       login: 'login-country-DE',
       password: 'secret',
       countryCode: 'DE',
     });
 
-    expect(parseProxyList(cabinetLine, 'http').proxies[0]).toEqual({
+    expect(parseProxyList(namedLine, 'http').proxies[0]).toEqual({
       name: 'Saudi Arabia - Riyadh',
       host: '1.2.3.4',
       port: 1234,
       protocol: 'https',
       countryCode: 'SA',
-      login: 'login-corp.mobile.res-country-SA',
+      login: 'login-country-SA',
       password: '',
     });
   });
@@ -173,20 +173,20 @@ describe('разбор списка прокси', () => {
 
   it('разделяет список, вставленный в одну строку, и держит имя с пробелами', () => {
     const inline = [
-      'http://a-1:pw@niki.srvgdx.com:443',
-      'http://a-2:pw@phact.srvgdx.com:443',
-      'http://a-3:pw@sirius.srvgdx.com:443',
-      'http://a-4:pw@sika.srvgdx.com:443',
+      'http://a.example:443',
+      'http://b.example:443',
+      'http://c.example:443',
+      'http://d.example:443',
     ].join(' ');
 
     expect(parseProxyList(inline, 'http').proxies.map((proxy) => proxy.host)).toEqual([
-      'niki.srvgdx.com',
-      'phact.srvgdx.com',
-      'sirius.srvgdx.com',
-      'sika.srvgdx.com',
+      'a.example',
+      'b.example',
+      'c.example',
+      'd.example',
     ]);
 
-    const named = parseProxyList(`${cabinetLine}, 5.6.7.8:80; 9.9.9.9:81`, 'http');
+    const named = parseProxyList(`${namedLine}, 5.6.7.8:80; 9.9.9.9:81`, 'http');
     expect(named.proxies.map((proxy) => proxy.host)).toEqual(['1.2.3.4', '5.6.7.8', '9.9.9.9']);
     expect(named.proxies[0].name).toBe('Saudi Arabia - Riyadh');
 
@@ -270,7 +270,7 @@ describe('сессия и публичное состояние', () => {
         protocol: 'http',
         countryCode: null,
         login: 'user',
-        password: 'secret:https://api.sx.org/proxy/id/refresh-ip',
+        password: 'secret:https://example.com/proxy/id/refresh-ip',
       }],
       selectedProxyId: 'local-2',
       wantsConnection: false,
@@ -278,7 +278,6 @@ describe('сессия и публичное состояние', () => {
     const state = publicState({
       session,
       connection: 'disconnected',
-      brandName: 'SX',
       levelOfControl: null,
       message: null,
     });
@@ -290,7 +289,7 @@ describe('сессия и публичное состояние', () => {
     expect(JSON.stringify(state)).not.toContain('secret');
   });
 
-  it('сбрасывает старую сессию кабинета и не включает её прокси', () => {
+  it('сбрасывает устаревшую сессию и не включает её прокси', () => {
     const legacy = {
       selectedProxyId: 7,
       selectedProtocol: 'http',
@@ -338,7 +337,7 @@ describe('сессия и публичное состояние', () => {
 });
 
 describe('manifest', () => {
-  it('просит права прокси без кабинета и cookies', () => {
+  it('просит только права прокси и не просит cookies', () => {
     const manifest = createManifest();
 
     expect(manifest.name).toBe('Proxy Connector');

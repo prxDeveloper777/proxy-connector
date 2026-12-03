@@ -8,7 +8,7 @@ export function buildFixedProxyConfig(proxy: Pick<StoredProxy, 'host' | 'port' |
     rules: {
       singleProxy: {
         // Chrome не принимает логин расширения у схемы https и показывает своё окно.
-        // Шлюзы вроде phact.srvgdx.com:443 говорят по HTTP, даже если строка начинается с https://.
+        // Строка https://host:port подключается как HTTP.
         scheme: proxy.protocol === 'socks5' ? 'socks5' : 'http',
         host: proxy.host,
         port: proxy.port,

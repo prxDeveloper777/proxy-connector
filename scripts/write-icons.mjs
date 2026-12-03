@@ -57,8 +57,8 @@ function pixel(x, y, size) {
   let glyph = 0;
 
   for (let sy = 0; sy < SAMPLES; sy += 1) {
-    for (let sx = 0; sx < SAMPLES; sx += 1) {
-      const px = x + (sx + 0.5) / SAMPLES;
+    for (let sampleX = 0; sampleX < SAMPLES; sampleX += 1) {
+      const px = x + (sampleX + 0.5) / SAMPLES;
       const py = y + (sy + 0.5) / SAMPLES;
 
       if (insideRoundedSquare(px, py, size)) {

@@ -71,5 +71,3 @@ npm run verify
 `npm run verify` runs lint, the type check, unit tests, and a production build. The build checks that the manifest does not ask for extra permissions.
 
 Load the unpacked extension from `dist` at `chrome://extensions` with Developer mode on.
-
-`npm run build:sx`, `npm run build:asocks`, and `npm run build:akenet` build the same extension. The window title stays Proxy Connector.

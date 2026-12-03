@@ -1,5 +1,5 @@
 {
-  "name": "cabinet-proxy-extension",
+  "name": "proxy-connector",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -8,9 +8,6 @@
     "icons": "node scripts/write-icons.mjs",
     "prebuild": "node scripts/write-icons.mjs",
     "build": "vite build && node scripts/check-manifest.mjs",
-    "build:asocks": "vite build --mode asocks && node scripts/check-manifest.mjs",
-    "build:sx": "vite build --mode sx && node scripts/check-manifest.mjs",
-    "build:akenet": "vite build --mode akenet && node scripts/check-manifest.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit",
     "test": "vitest run",
     "lint": "eslint .",

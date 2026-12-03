@@ -1,14 +1,13 @@
 import './popup.css';
 
-import { getBrandConfig } from '../shared/brand';
 import { loadLocale, translate } from '../shared/i18n';
+import { EXTENSION_NAME } from '../shared/manifest';
 import { MAX_PROXIES } from '../shared/types';
 
 import type { Locale, MessageKey } from '../shared/i18n';
 import type { ExtensionRequest, ExtensionResponse, ExtensionState, PublicProxy } from '../shared/types';
 
-const configuredBrand = getBrandConfig();
-const brand = element('brand');
+const title = element('title');
 const status = element('status');
 const message = element('message');
 const toast = element('toast');
@@ -39,7 +38,7 @@ let view: ExtensionState | null = null;
 let locale: Locale = 'en';
 const checkedIds = new Set<string>();
 
-brand.textContent = configuredBrand.name;
+title.textContent = EXTENSION_NAME;
 
 if (!(proxyInputElement instanceof HTMLTextAreaElement)) {
   throw new Error('Форма расширения собрана неполно');
@@ -196,7 +195,7 @@ function text(key: MessageKey, vars?: Record<string, string | number>): string {
 
 function render(state: ExtensionState): void {
   applyCopy();
-  brand.textContent = state.brandName || configuredBrand.name;
+  title.textContent = EXTENSION_NAME;
   loading.hidden = true;
   content.hidden = false;
   status.textContent = statusText(state);

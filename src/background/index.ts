@@ -1,5 +1,4 @@
 import { createAuthGuard } from '../shared/authGuard';
-import { getBrandConfig } from '../shared/brand';
 import { loadLocale, saveLocale, translate } from '../shared/i18n';
 import { parseProxyList } from '../shared/proxyParser';
 import {
@@ -25,8 +24,6 @@ import type {
   PersistedSession,
   StoredProxy,
 } from '../shared/types';
-
-const brand = getBrandConfig();
 
 let session: PersistedSession = clearedSession();
 let connection: ConnectionStatus = 'disconnected';
@@ -399,7 +396,6 @@ function snapshot(): ExtensionState {
   return publicState({
     session,
     connection,
-    brandName: brand.name,
     levelOfControl,
     message: message === null ? null : textOf(message.key, message.vars),
   });
